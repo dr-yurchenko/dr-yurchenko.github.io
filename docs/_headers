@@ -1,0 +1,10 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
+  Referrer-Policy: strict-origin
+  Permissions-Policy: microphone=(), camera=(), geolocation=()
+
+/config.js
+  Cache-Control: no-cache
+

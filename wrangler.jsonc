@@ -1,0 +1,16 @@
+{
+  "name": "doctor-contact",
+  "main": "worker/index.mjs",
+  "compatibility_date": "2026-08-01",
+  "workers_dev": true,
+  "previews_enabled": false,
+  "observability": { "enabled": false },
+  "assets": {
+    "directory": "./docs",
+    "run_worker_first": ["/api/*"]
+  },
+  "ratelimits": [
+    { "name": "ATTEMPTS", "namespace_id": "318721", "simple": { "limit": 12, "period": 60 } },
+    { "name": "ACTIONS", "namespace_id": "318722", "simple": { "limit": 3, "period": 60 } }
+  ]
+}
