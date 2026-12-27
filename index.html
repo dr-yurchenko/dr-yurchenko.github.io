@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#0f766e" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#081b19" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Персональна сторінка лікаря акушера-гінеколога" />
+  <meta name="referrer" content="strict-origin" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://www.google.com; connect-src 'self' https://*.workers.dev https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta property="og:locale" content="uk_UA" />
+  <meta property="og:title" content="Лікар акушер-гінеколог у Львові" />
+  <meta property="og:description" content="Пологовий будинок Медінституту. Графік консультацій, адреса та запис." />
+  <title>Лікар акушер-гінеколог у Львові</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="contact.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__bg"></div>
+    <div class="container hero__content">
+      <div class="brand-row">
+        <a class="hospital-badge" href="#location" aria-label="Перейти до адреси лікарні">
+          <span class="hospital-logo-wrap">
+            <img class="hospital-logo" id="logo" data-src="img/logo.png" hidden alt="Логотип Пологового будинку Медінституту" />
+            <span class="logo-fallback">ЛОГО</span>
+          </span>
+          <span>Пологовий будинок Медінституту</span>
+        </a>
+        <a class="header-action" href="#appointment">Записатися</a>
+      </div>
+
+      <div class="hero-grid">
+        <div class="doctor-photo-wrap">
+          <img class="doctor-photo doctor-photo__image" id="photo" data-src="img/doctor.jpg" fetchpriority="high" hidden alt="Фото лікаря" />
+          <div class="doctor-photo placeholder-photo" role="img" aria-label="Фото лікаря">
+            <span>Фото лікаря<br><small>img/doctor.jpg</small></span>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <div class="eyebrow">Лікар акушер-гінеколог</div>
+          <h1 id="title">Прізвище<br>Ім’я По батькові</h1>
+          <p class="hero-subtitle">Консультації, профілактичні огляди, ведення вагітності та сучасний підхід до жіночого здоров’я.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#appointment">Записатися на консультацію</a>
+            <button class="btn btn--ghost" type="button" data-call-button aria-haspopup="dialog" hidden>Подзвонити</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="about">
+      <div class="container narrow">
+        <div class="section-label">Про лікаря</div>
+        <h2>Освіта та досвід</h2>
+        <div class="about-grid">
+          <article class="info-card">
+            <div class="info-card__icon">01</div>
+            <h3>Освіта</h3>
+            <p id="education">Львівський національний медичний університет. Спеціалізація з акушерства та гінекології.</p>
+          </article>
+          <article class="info-card">
+            <div class="info-card__icon">02</div>
+            <h3>Досвід</h3>
+            <p id="experience">Понад 10 років клінічної практики. Робота у стаціонарі та амбулаторний прийом пацієнток.</p>
+          </article>
+          <article class="info-card">
+            <div class="info-card__icon">03</div>
+            <h3>Напрямки роботи</h3>
+            <p>Планові огляди, консультації, ведення вагітності, діагностика та лікування гінекологічних захворювань.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="schedule">
+      <div class="container narrow">
+        <div class="section-label">Прийом</div>
+        <h2>Графік консультацій</h2>
+        <div class="schedule-card">
+          <div>
+            <strong>Понеділок — П’ятниця</strong>
+            <span>15:00–19:00</span>
+          </div>
+          <div>
+            <strong>Субота</strong>
+            <span>За попереднім записом</span>
+          </div>
+          <div class="schedule-note">Точний час узгоджується після підтвердження запису.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="location">
+      <div class="container narrow">
+        <div class="section-label">Де приймаю</div>
+        <h2>Адреса лікарні</h2>
+        <div class="location-card">
+          <div class="location-copy">
+            <h3>Пологовий будинок Медінституту <span class="hospital-old-name">(давніше ЛОКЛ)</span></h3>
+            <p>м. Львів, вул. Юрія Руфа, 4</p>
+            <div class="map-actions">
+              <a class="map-link" target="_blank" rel="noopener noreferrer" href="https://maps.app.goo.gl/DT2aeSuTpYdUC82v8">Google Maps</a>
+              <a class="map-link" target="_blank" rel="noopener noreferrer" href="https://waze.com/ul?ll=49.83778716716725%2C24.0488729454793&navigate=yes">Waze</a>
+              <a class="map-link" target="_blank" rel="noopener noreferrer" href="https://maps.apple.com/?daddr=49.83778716716725,24.0488729454793">Apple Maps</a>
+            </div>
+          </div>
+          <div class="map-wrap">
+            <iframe
+              title="Карта розташування Пологового будинку Медінституту"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              data-src="https://www.google.com/maps?q=49.83778716716725,24.0488729454793&z=18&output=embed">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--accent" id="appointment">
+      <div class="container narrow">
+        <div class="appointment-grid">
+          <div>
+            <div class="section-label section-label--light">Запис / запитання</div>
+            <h2>Напишіть мені</h2>
+            <p class="appointment-intro">Залиште ім’я та номер телефону. За бажанням вкажіть зручний час для консультації. Я або адміністратор зв’яжемося з вами для уточнення деталей.</p>
+          </div>
+
+          <noscript>Для запису й дзвінка увімкніть JavaScript.</noscript>
+          <p id="unavailable" hidden>Онлайн-запис поки недоступний. <a data-instagram rel="noopener noreferrer" target="_blank" hidden>Напишіть в Instagram</a></p>
+          <form class="contact-form" id="contactForm" method="POST" novalidate hidden>
+            <p class="privacy-note" id="preview" hidden>Попередній перегляд. Дані не надсилаються.</p>
+            <label class="field" for="name">
+              <span>Ваше ім’я <b aria-hidden="true">*</b></span>
+              <input type="text" id="name" name="name" autocomplete="given-name" maxlength="80" required enterkeyhint="next" placeholder="Ім’я" aria-describedby="nameError" />
+              <small class="field-error" id="nameError">Вкажіть ваше ім’я.</small>
+            </label>
+
+            <label class="field" for="phoneLocal">
+              <span>Номер телефону <b aria-hidden="true">*</b></span>
+              <span class="phone-input-wrap">
+                <span class="phone-prefix" aria-hidden="true">+38 0</span>
+                <input
+                  type="tel"
+                  inputmode="numeric"
+                  autocomplete="tel-national"
+                  id="phoneLocal"
+                  class="phone-local-input"
+                  name="phone" required enterkeyhint="next"
+                  placeholder="XX XXX XX XX"
+                  aria-describedby="phoneHelp phoneError"
+                />
+              </span>
+              <small class="field-help" id="phoneHelp">Можна вставити номер як 050…, 38050… або +38050… — формат виправиться автоматично.</small>
+              <small class="field-error" id="phoneError">Перевірте номер: після +380 має бути ще 9 цифр.</small>
+            </label>
+
+            <label class="field" for="message">
+              <span>Запитання про запис або бажаний час (необов’язково)</span>
+              <textarea id="message" name="message" rows="5" maxlength="300" placeholder="Коротко опишіть запитання або напишіть, коли вам зручно прийти" aria-describedby="messageHelp messageError"></textarea>
+              <small class="field-help" id="messageHelp">Не вказуйте діагнози, результати обстежень чи інші медичні дані.</small>
+              <small class="field-error" id="messageError">Введіть до 300 символів звичайного тексту без знаків &lt; і &gt;.</small>
+            </label>
+
+            <label class="trap" aria-hidden="true">Сайт<input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></label>
+            <button class="btn btn--light" id="submitButton" type="submit">Надіслати запит</button>
+            <p class="privacy-note">Надсилаючи запит, ви погоджуєтеся на обробку даних для зворотного зв’язку. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a> перевіряє запит. <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree</a> зберігає звернення та пересилає його на пошту для запису.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <strong id="byline">Прізвище Ім’я По батькові</strong>
+        <span>Лікар акушер-гінеколог</span>
+      </div>
+      <div class="socials">
+        <a data-instagram rel="noopener noreferrer" target="_blank" hidden aria-label="Instagram">Instagram</a>
+      </div>
+      <div class="copyright">© <span id="year"></span></div>
+    </div>
+  </footer>
+
+  <dialog class="modal__card" id="contactDialog" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+    <button type="button" class="modal__close" id="closeDialog" aria-label="Закрити">×</button>
+    <div class="modal__icon" id="dialogIcon" aria-hidden="true">☎</div>
+    <div aria-live="polite" aria-atomic="true">
+      <h3 id="dialogTitle" tabindex="-1" autofocus></h3>
+      <p id="dialogText"></p>
+    </div>
+    <div id="challenge"></div>
+    <div id="revealed" class="revealed-phone" hidden>
+      <a id="phoneLink"><span></span></a>
+    </div>
+    <div class="modal__actions">
+      <button type="button" id="cancelDialog" class="btn btn--secondary" hidden>Скасувати</button>
+      <button type="button" id="dialogAction" class="btn btn--primary" hidden></button>
+    </div>
+    <button type="button" id="copyPage" class="dialog-extra" hidden>Скопіювати посилання на сайт</button>
+    <a id="callback" class="dialog-extra" href="#appointment" hidden>Залишити запит на запис</a>
+    <a class="dialog-extra" data-instagram hidden rel="noopener noreferrer" target="_blank">Instagram</a>
+    <small id="feedback" role="status"></small>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="contact.js"></script>
+  <script src="dialog.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
