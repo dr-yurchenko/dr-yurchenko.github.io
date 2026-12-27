@@ -32,10 +32,26 @@
     if (text) $(key).textContent = text;
     else if (!local || doctorName) $(key).closest("article").hidden = true;
   }
-  const cards = document.querySelectorAll(".info-card:not([hidden])");
+  // У вже опублікованому шаблоні тільки «Напрямки роботи» мають абзац без id.
+  // Старий config.js без specialties залишає оригінальний текст на місці.
+  const about = $("about");
+  const specialties = $("specialties") || about.querySelector(".info-card:last-child > p:not([id])");
+  if (specialties && typeof config.specialties === "string") {
+    const text = config.specialties.trim();
+    if (text) {
+      specialties.textContent = text;
+      specialties.style.whiteSpace = "pre-line";
+    } else {
+      specialties.closest("article").hidden = true;
+    }
+  }
+  const cards = about.querySelectorAll(".info-card:not([hidden])");
+  if (!cards.length) about.hidden = true;
   if (cards.length < 3) {
-    document.querySelector("#about h2").textContent = "Про прийом";
-    document.querySelector(".about-grid").classList.add("few");
+    if ($("education").closest("article").hidden || $("experience").closest("article").hidden) {
+      about.querySelector("h2").textContent = "Про прийом";
+    }
+    about.querySelector(".about-grid").classList.add("few");
     cards.forEach((card, i) => card.querySelector(".info-card__icon").textContent = "0" + (i + 1));
   }
 
