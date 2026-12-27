@@ -1,13 +1,12 @@
-// Усе в цьому файлі публічне. Змінюйте його через setup.html або вручну.
-// Телефон, пошту, ID форми та секретні ключі сюди не додавайте.
+// Публічні налаштування. Не додавайте сюди секретів.
 globalThis.DOCTOR_SITE = {
-  doctorName: "",
-  instagram: "",
-  usePhoto: false, // docs/img/doctor.jpg
-  useLogo: false,  // docs/img/logo.png
-  education: "",
-  experience: "",
-  showPhone: true,
-  siteKey: "", // Тільки публічний Turnstile Site Key
-  apiOrigin: "" // Для GitHub Pages вкажіть https://назва.піддомен.workers.dev
+  "doctorName": "Юрченко Олександр Валерійович",
+  "instagram": "dr.yurchenko_oleksandr",
+  "education": "",
+  "experience": "",
+  "siteKey": "0x4AAAAAAHEhxqyQ63RfjD7O",
+  "apiOrigin": "https://dr-yurchenko-github-io.o-v-yurchenko.workers.dev",
+  "usePhoto": true,
+  "useLogo": true,
+  "showPhone": true
 };
