@@ -12,8 +12,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://www.google.com; connect-src 'self' https://*.workers.dev https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta property="og:locale" content="uk_UA" />
   <meta property="og:title" content="Лікар акушер-гінеколог у Львові" />
-  <meta property="og:description" content="Пологовий будинок Медінституту. Графік консультацій, адреса та запис." />
+  <meta property="og:description" content="Консультації під час вагітності, адреса Пологового будинку Медінституту та зв’язок із лікарем." />
   <title>Лікар акушер-гінеколог у Львові</title>
+  <link rel="preload" as="image" href="img/doctor.jpg" fetchpriority="high" />
+  <script defer src="config.js"></script>
+  <script defer src="profile.js"></script>
+  <script defer src="contact.js"></script>
+  <script defer src="dialog.js"></script>
+  <script defer src="script.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -28,27 +34,27 @@
         <a class="hospital-badge" href="#location" aria-label="Перейти до адреси лікарні">
           <span class="hospital-logo-wrap">
             <img class="hospital-logo" id="logo" data-src="img/logo.png" hidden alt="Логотип Пологового будинку Медінституту" />
-            <span class="logo-fallback">ЛОГО</span>
+            <span class="logo-fallback" hidden>ЛОГО</span>
           </span>
           <span>Пологовий будинок Медінституту</span>
         </a>
-        <a class="header-action" href="#appointment">Записатися</a>
+        <a class="header-action" href="#appointment">Зв’язатися</a>
       </div>
 
       <div class="hero-grid">
         <div class="doctor-photo-wrap">
-          <img class="doctor-photo doctor-photo__image" id="photo" data-src="img/doctor.jpg" fetchpriority="high" hidden alt="Фото лікаря" />
-          <div class="doctor-photo placeholder-photo" role="img" aria-label="Фото лікаря">
-            <span>Фото лікаря<br><small>img/doctor.jpg</small></span>
+          <img class="doctor-photo doctor-photo__image" id="photo" src="img/doctor.jpg" loading="eager" fetchpriority="high" hidden alt="Фото лікаря" />
+          <div class="doctor-photo placeholder-photo is-loading" aria-hidden="true">
+            <span hidden>Фото лікаря<br><small>img/doctor.jpg</small></span>
           </div>
         </div>
 
         <div class="hero-copy">
           <div class="eyebrow">Лікар акушер-гінеколог</div>
           <h1 id="title">Прізвище<br>Ім’я По батькові</h1>
-          <p class="hero-subtitle">Консультації, профілактичні огляди, ведення вагітності та сучасний підхід до жіночого здоров’я.</p>
+          <p class="hero-subtitle">Консультую вагітних і відповідаю на запитання щодо жіночого здоров’я.</p>
           <div class="hero-actions">
-            <a class="btn btn--primary" href="#appointment">Записатися на консультацію</a>
+            <a class="btn btn--primary" href="#appointment">Запитати про консультацію</a>
             <button class="btn btn--ghost" type="button" data-call-button aria-haspopup="dialog" hidden>Подзвонити</button>
           </div>
         </div>
@@ -70,38 +76,20 @@
           <article class="info-card">
             <div class="info-card__icon">02</div>
             <h3>Досвід</h3>
-            <p id="experience">Понад 10 років клінічної практики. Робота у стаціонарі та амбулаторний прийом пацієнток.</p>
+            <p id="experience">Працюю у стаціонарі.</p>
           </article>
           <article class="info-card">
             <div class="info-card__icon">03</div>
             <h3>Напрямки роботи</h3>
-            <p>Планові огляди, консультації, ведення вагітності, діагностика та лікування гінекологічних захворювань.</p>
+            <p id="specialties">Консультації під час вагітності, діагностика та лікування гінекологічних захворювань.</p>
           </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--soft" id="schedule">
-      <div class="container narrow">
-        <div class="section-label">Прийом</div>
-        <h2>Графік консультацій</h2>
-        <div class="schedule-card">
-          <div>
-            <strong>Понеділок — П’ятниця</strong>
-            <span>15:00–19:00</span>
-          </div>
-          <div>
-            <strong>Субота</strong>
-            <span>За попереднім записом</span>
-          </div>
-          <div class="schedule-note">Точний час узгоджується після підтвердження запису.</div>
         </div>
       </div>
     </section>
 
     <section class="section" id="location">
       <div class="container narrow">
-        <div class="section-label">Де приймаю</div>
+        <div class="section-label">Де працюю</div>
         <h2>Адреса лікарні</h2>
         <div class="location-card">
           <div class="location-copy">
@@ -129,13 +117,13 @@
       <div class="container narrow">
         <div class="appointment-grid">
           <div>
-            <div class="section-label section-label--light">Запис / запитання</div>
+            <div class="section-label section-label--light">Зворотний зв’язок</div>
             <h2>Напишіть мені</h2>
-            <p class="appointment-intro">Залиште ім’я та номер телефону. За бажанням вкажіть зручний час для консультації. Я або адміністратор зв’яжемося з вами для уточнення деталей.</p>
+            <p class="appointment-intro">Залиште ім’я та номер телефону, щоб я міг вам зателефонувати. За бажанням вкажіть, коли вам зручно розмовляти.</p>
           </div>
 
-          <noscript>Для запису й дзвінка увімкніть JavaScript.</noscript>
-          <p id="unavailable" hidden>Онлайн-запис поки недоступний. <a data-instagram rel="noopener noreferrer" target="_blank" hidden>Напишіть в Instagram</a></p>
+          <noscript>Для надсилання запиту й дзвінка увімкніть JavaScript.</noscript>
+          <p id="unavailable" hidden>Форма тимчасово недоступна. <a data-instagram rel="noopener noreferrer" target="_blank" hidden>Напишіть в Instagram</a></p>
           <form class="contact-form" id="contactForm" method="POST" novalidate hidden>
             <p class="privacy-note" id="preview" hidden>Попередній перегляд. Дані не надсилаються.</p>
             <label class="field" for="name">
@@ -147,7 +135,7 @@
             <label class="field" for="phoneLocal">
               <span>Номер телефону <b aria-hidden="true">*</b></span>
               <span class="phone-input-wrap">
-                <span class="phone-prefix" aria-hidden="true">+38 0</span>
+                <span class="phone-prefix" aria-hidden="true">+38</span>
                 <input
                   type="tel"
                   inputmode="numeric"
@@ -155,24 +143,22 @@
                   id="phoneLocal"
                   class="phone-local-input"
                   name="phone" required enterkeyhint="next"
-                  placeholder="XX XXX XX XX"
-                  aria-describedby="phoneHelp phoneError"
+                  maxlength="13"
+                  placeholder="XXX XXX XX XX"
+                  aria-describedby="phoneError"
                 />
               </span>
-              <small class="field-help" id="phoneHelp">Можна вставити номер як 050…, 38050… або +38050… — формат виправиться автоматично.</small>
-              <small class="field-error" id="phoneError">Перевірте номер: після +380 має бути ще 9 цифр.</small>
+              <small class="field-error" id="phoneError">Введіть 10 цифр номера, починаючи з 0.</small>
             </label>
 
             <label class="field" for="message">
-              <span>Запитання про запис або бажаний час (необов’язково)</span>
-              <textarea id="message" name="message" rows="5" maxlength="300" placeholder="Коротко опишіть запитання або напишіть, коли вам зручно прийти" aria-describedby="messageHelp messageError"></textarea>
-              <small class="field-help" id="messageHelp">Не вказуйте діагнози, результати обстежень чи інші медичні дані.</small>
+              <span>Запитання про запис або бажаний час</span>
+              <textarea id="message" name="message" rows="5" maxlength="300" placeholder="Напишіть запитання або вкажіть зручний час для дзвінка" aria-describedby="messageError"></textarea>
               <small class="field-error" id="messageError">Введіть до 300 символів звичайного тексту без знаків &lt; і &gt;.</small>
             </label>
 
             <label class="trap" aria-hidden="true">Сайт<input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></label>
             <button class="btn btn--light" id="submitButton" type="submit">Надіслати запит</button>
-            <p class="privacy-note">Надсилаючи запит, ви погоджуєтеся на обробку даних для зворотного зв’язку. <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare</a> перевіряє запит. <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree</a> зберігає звернення та пересилає його на пошту для запису.</p>
           </form>
         </div>
       </div>
@@ -208,14 +194,10 @@
       <button type="button" id="dialogAction" class="btn btn--primary" hidden></button>
     </div>
     <button type="button" id="copyPage" class="dialog-extra" hidden>Скопіювати посилання на сайт</button>
-    <a id="callback" class="dialog-extra" href="#appointment" hidden>Залишити запит на запис</a>
+    <a id="callback" class="dialog-extra" href="#appointment" hidden>Залишити запит на дзвінок</a>
     <a class="dialog-extra" data-instagram hidden rel="noopener noreferrer" target="_blank">Instagram</a>
     <small id="feedback" role="status"></small>
   </dialog>
 
-  <script src="config.js"></script>
-  <script src="contact.js"></script>
-  <script src="dialog.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>

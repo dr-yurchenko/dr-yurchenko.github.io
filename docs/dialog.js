@@ -131,24 +131,31 @@
         return;
       }
       onSent();
-      show("check", "Запит надіслано", "Очікуйте дзвінка для підтвердження дати й часу візиту.", "Гаразд", close);
+      show("check", "Запит надіслано", "Дякую за звернення. Я зателефоную вам за вказаним номером.", "Гаразд", close);
     }
 
-    function failure(action, data, status) {
+    function failure(action, data, status, code = "") {
       const phone = action === "phone";
       const blocked = status === 403 || status === "widget";
+      // Не пропонуємо повторну відправку, коли відповідь могла загубитися вже після запису.
+      const uncertain = !phone && (status === 0 ||
+        /^(?:F-(?:TIME|NET|JSON|5\d\d)|W-ERROR|HTTP-5\d\d)$/.test(code));
       const messages = {
         400: "Перевірте введені дані й повторіть спробу.",
         429: "Забагато запитів. Спробуйте ще раз через хвилину.",
-        503: phone ? "Номер тимчасово недоступний." : "Онлайн-запис тимчасово недоступний."
+        503: phone ? "Номер тимчасово недоступний." : "Надсилання запитів тимчасово недоступне."
       };
-      const hint = blocked
+      const hint = uncertain
+        ? "Заявка могла надійти, але підтвердження немає. Щоб не створити дублікат, зачекайте перед повторною спробою."
+        : blocked
         ? "Повторіть спробу або відкрийте сторінку з меню Instagram у Safari чи Chrome."
+        : code.startsWith("T-") ? "Сервіс перевірки тимчасово недоступний. Спробуйте пізніше."
         : messages[status] || (phone ? "Перевірте з’єднання та спробуйте ще раз."
           : "Не отримано підтвердження надсилання. Ваші дані залишилися у формі.");
-      const retry = ![400, 429, 503].includes(status);
+      const retry = !uncertain && ![400, 429, 503].includes(status) && !code.startsWith("F-") && code !== "T-KEY";
       show("error", blocked ? "Перевірку не пройдено" : phone ? "Номер недоступний" : "Помилка надсилання",
         hint, retry ? "Спробувати ще раз" : "Закрити", retry ? () => verify(action, data) : close);
+      if (code) feedback.textContent = "Код помилки " + code;
       $("copyPage").hidden = !blocked;
       $("callback").hidden = !phone;
       social.hidden = !instagram;
@@ -159,7 +166,8 @@
       show("shield", action === "phone" ? "Отримуємо номер…" : "Надсилаємо запит…", "Зачекайте кілька секунд.");
       const sending = run;
       controller = new AbortController();
-      timer = setTimeout(() => controller?.abort(), 22000);
+      timer = setTimeout(() => controller?.abort(), 30000);
+      let received = false;
       try {
         const response = await fetch(apiOrigin + "/api/" + action, {
           method: "POST",
@@ -171,13 +179,21 @@
           cache: "no-store"
         });
         if (sending !== run) return;
-        if (!response.ok) return failure(action, data, response.status);
+        received = true;
+        if (!response.ok) {
+          const tag = response.headers.get("X-Contact-Code") || "";
+          const code = /^[TFW]-[A-Z0-9]{2,10}$/.test(tag) ? tag : "HTTP-" + response.status;
+          return failure(action, data, response.status, code);
+        }
         const result = await response.json();
         if (sending !== run) return;
         if (result.ok !== true) throw new Error();
         success(action, result);
       } catch {
-        if (sending === run) failure(action, data, 0);
+        if (sending === run) {
+          const code = controller?.signal.aborted ? "TIME" : received ? "REPLY" : "NET";
+          failure(action, data, 0, code);
+        }
       }
     }
 
@@ -225,11 +241,9 @@
         dialog.onkeydown = event => { if (event.key === "Escape") close(); };
       }
       if (action === "phone") {
-        const within = ContactRules.withinHours();
-        show("phone", within ? "Телефон лікаря" : "Неробочий час",
-          within ? "Натисніть кнопку нижче, щоб відобразити персональний номер лікаря."
-            : "Ви намагаєтесь зателефонувати на персональний номер лікаря в неробочий час. Будь ласка, телефонуйте лише якщо це справді необхідно.",
-          within ? "Показати номер" : "Я розумію — показати номер",
+        show("phone", "Телефон лікаря",
+          "Щоб побачити особистий номер лікаря, пройдіть коротку перевірку.",
+          "Показати номер",
           () => {
             if (live) verify(action, data);
             else show("phone", "Телефон лікаря", "У попередньому перегляді номер не підключено.", "Добре", close);

@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
-  const config = window.DOCTOR_SITE || {};
+  const config = window.doctorProfile(window.DOCTOR_SITE || {});
   const rules = window.ContactRules;
   const siteKey = (config.siteKey || "").trim();
   const apiOrigin = (config.apiOrigin || "").trim().replace(/\/$/, "");
@@ -24,7 +24,7 @@
     $("byline").textContent = doctorName;
     document.title = "Лікар акушер-гінеколог — " + doctorName;
   } else if (!local) {
-    $("title").textContent = "Прийом у Львові";
+    $("title").textContent = "Акушер-гінеколог у Львові";
     $("byline").textContent = "Пологовий будинок Медінституту";
   }
   for (const key of ["education", "experience"]) {
@@ -32,45 +32,21 @@
     if (text) $(key).textContent = text;
     else if (!local || doctorName) $(key).closest("article").hidden = true;
   }
-  // У вже опублікованому шаблоні тільки «Напрямки роботи» мають абзац без id.
-  // Старий config.js без specialties залишає оригінальний текст на місці.
   const about = $("about");
-  const specialties = $("specialties") || about.querySelector(".info-card:last-child > p:not([id])");
-  if (specialties && typeof config.specialties === "string") {
+  if (typeof config.specialties === "string") {
     const text = config.specialties.trim();
-    if (text) {
-      specialties.textContent = text;
-      specialties.style.whiteSpace = "pre-line";
-    } else {
-      specialties.closest("article").hidden = true;
-    }
+    if (text) $("specialties").textContent = text;
+    else $("specialties").closest("article").hidden = true;
   }
   const cards = about.querySelectorAll(".info-card:not([hidden])");
   if (!cards.length) about.hidden = true;
   if (cards.length < 3) {
     if ($("education").closest("article").hidden || $("experience").closest("article").hidden) {
-      about.querySelector("h2").textContent = "Про прийом";
+      about.querySelector("h2").textContent = "Моя робота";
     }
     about.querySelector(".about-grid").classList.add("few");
     cards.forEach((card, i) => card.querySelector(".info-card__icon").textContent = "0" + (i + 1));
   }
-
-  function loadImage(id, enabled) {
-    const image = $(id);
-    if (!enabled) {
-      if (!local) image.parentElement.hidden = true;
-      return;
-    }
-    image.onload = () => {
-      image.nextElementSibling.hidden = true;
-      image.hidden = false;
-    };
-    image.onerror = () => { if (!local) image.parentElement.hidden = true; };
-    image.src = image.dataset.src;
-  }
-  if (doctorName) $("photo").alt = doctorName;
-  loadImage("photo", config.usePhoto);
-  loadImage("logo", config.useLogo);
 
   // Не завантажувати карту до наближення до розділу з адресою.
   const map = document.querySelector(".map-wrap iframe");
@@ -97,8 +73,8 @@
     document.querySelector(".appointment-intro").hidden = true;
     document.querySelector("#appointment h2").textContent = "Зв’язок";
     document.querySelectorAll('a[href="#appointment"]:not(#callback)').forEach(a => {
-      a.href = instagram ? "https://www.instagram.com/" + handle + "/" : "#schedule";
-      a.textContent = instagram ? "Instagram" : "Графік";
+      a.href = instagram ? "https://www.instagram.com/" + handle + "/" : "#location";
+      a.textContent = instagram ? "Instagram" : "Адреса";
       if (instagram) a.rel = "noopener noreferrer";
     });
     return;
@@ -127,42 +103,125 @@
 
   function valid(index) {
     if (index === 0) return rules.validName(inputs[0].value);
-    if (index === 1) return Boolean(rules.subscriber(inputs[1].value));
+    if (index === 1) return !rejectedReplacement && Boolean(rules.subscriber(inputs[1].value));
     return rules.validMessage(inputs[2].value);
   }
 
-  function maskPhone(input, blur = false) {
-    const raw = input.value;
-    const digits = rules.subscriber(raw);
-    // Не обрізаємо довгі чи помилкові номери. Даємо редагувати цифри посередині.
-    if (!blur && input.selectionStart !== raw.length) return;
-    if (digits) input.value = rules.format(digits);
-    else if (/^[1-9][0-9 ]*$/.test(raw) && raw.replace(/ /g, "").length < 9) {
-      input.value = rules.format(raw.replace(/ /g, ""));
+  const phone = inputs[1];
+  let rejectedReplacement = false;
+
+  // У полі — національний номер. Для вставки та автозаповнення допускаємо
+  // міжнародний префікс і звичайні роздільники. Зайві цифри не обрізаємо.
+  function phoneDraft(raw, finish = false) {
+    const text = raw.trim();
+    if (!/^\+?[\d\s().\-–‑]*$/.test(text)) return null;
+    let digits = text.replace(/\D/g, "");
+    if (digits.startsWith("380")) digits = digits.slice(2);
+    else if (text.startsWith("+")) return "+38".startsWith(text) ? text : null;
+    if (digits.startsWith("0")) {
+      if (digits.length > 10) return null;
+      return "0" + rules.format(digits.slice(1));
     }
+    if (digits.length > 9) return null;
+    return (finish && digits.length === 9 ? "0" : "") + rules.format(digits);
   }
+
+  function maskPhone(finish = false, event) {
+    const raw = phone.value;
+    let pos = phone.selectionStart ?? raw.length;
+    let next = phoneDraft(raw, finish || pos === raw.length);
+    // У WebView подія beforeinput інколи не скасовується. Відкидаємо
+    // лише помилкове натискання, а не весь раніше набраний номер.
+    if (next === null && event?.inputType === "insertText" && event.data?.length === 1 && pos > 0) {
+      next = phoneDraft(raw.slice(0, pos - 1) + raw.slice(pos));
+      pos--;
+    }
+    if (next === null) {
+      phone.value = "";
+      setError(1, true);
+      return;
+    }
+    if (next === raw) return;
+    // Після зміни групування зберігаємо кількість цифр справа від курсора.
+    let right = raw.slice(pos).replace(/\D/g, "").length;
+    let caret = next.length;
+    while (caret && right) {
+      if (/\d/.test(next[--caret])) right--;
+    }
+    phone.value = next;
+    phone.setSelectionRange(caret, caret);
+  }
+
+  function insertPhone(text) {
+    const subscriber = rules.subscriber(text);
+    if (subscriber) {
+      phone.value = "0" + rules.format(subscriber);
+    } else {
+      const start = phone.selectionStart, end = phone.selectionEnd;
+      const next = phone.value.slice(0, start) + text + phone.value.slice(end);
+      if (!/\d/.test(text) || phoneDraft(next) === null) {
+        // Не надсилаємо попередній номер, якщо вставка нового не вдалася.
+        rejectedReplacement = true;
+        setError(1, true);
+        return;
+      }
+      phone.setRangeText(text, start, end, "end");
+    }
+    phone.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  phone.addEventListener("beforeinput", event => {
+    const start = phone.selectionStart, end = phone.selectionEnd;
+    const { inputType, data } = event;
+    if (event.cancelable && data?.length > 1 &&
+        ["insertText", "insertReplacementText", "insertFromPaste", "insertFromDrop"].includes(inputType)) {
+      event.preventDefault();
+      insertPhone(data.trim());
+      return;
+    }
+    if (inputType === "insertText" && data != null) {
+      const proposed = phone.value.slice(0, start) + data + phone.value.slice(end);
+      const allowed = /^\d$/.test(data) || (data === "+" && start === 0);
+      if (!allowed || phoneDraft(proposed) === null) {
+        event.preventDefault();
+      }
+    }
+    // Backspace і Delete біля автоматичного пробілу мають видаляти цифру.
+    if (start !== end || !event.cancelable) return;
+    const back = inputType === "deleteContentBackward" && phone.value[start - 1] === " ";
+    const forward = inputType === "deleteContentForward" && phone.value[start] === " ";
+    if (!back && !forward) return;
+    event.preventDefault();
+    phone.setRangeText("", back ? start - 2 : start, back ? start : start + 2, "start");
+    phone.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+
+  phone.addEventListener("paste", event => {
+    if (!event.clipboardData) return;
+    // Читаємо весь номер до застосування maxlength браузером.
+    event.preventDefault();
+    insertPhone(event.clipboardData.getData("text").trim());
+  });
 
   inputs.forEach((field, index) => {
     field.addEventListener("input", event => {
-      if (index === 1 && !event.isComposing) maskPhone(field);
+      if (event.isComposing) return;
+      if (field === phone) {
+        rejectedReplacement = false;
+        maskPhone(false, event);
+      }
       if (valid(index)) setError(index, false);
     });
     field.addEventListener("blur", () => {
-      if (index === 1) maskPhone(field, true);
+      if (field === phone) maskPhone(true);
       if (field.value) setError(index, !valid(index));
     });
   });
-  inputs[1].addEventListener("paste", event => {
-    const digits = rules.subscriber(event.clipboardData?.getData("text") || "");
-    if (!digits) return;
-    event.preventDefault();
-    inputs[1].value = rules.format(digits);
-    setError(1, false);
-  });
+  phone.addEventListener("compositionend", () => maskPhone());
 
   form.addEventListener("submit", event => {
     event.preventDefault();
-    maskPhone(inputs[1], true);
+    maskPhone(true);
     inputs.forEach((_, index) => setError(index, !valid(index)));
     const invalid = inputs.find((_, index) => !valid(index));
     if (invalid) {
