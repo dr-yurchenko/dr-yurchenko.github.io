@@ -24,7 +24,7 @@
   .message-counter.is-near { color:#ffab54 }
 }
 .message-counter.is-full { color:var(--danger) }
-#specialties { white-space:pre-line }
+#education, #specialties { white-space: pre-line; }
 .hospital-logo-wrap, .hospital-logo { background-color:#fff }
 .logo-fallback { color:#637774 }
 .placeholder-photo.is-loading { border:0 }
