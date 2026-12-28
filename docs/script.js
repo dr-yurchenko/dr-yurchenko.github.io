@@ -83,6 +83,28 @@
     $("preview").hidden = false;
     $("submitButton").textContent = "Перевірити форму";
   }
+  const message = $("message");
+  const counter = $("messageCounter");
+  if (counter) {
+    const count = $("messageCount");
+    const notice = $("messageLimit");
+    function updateMessageCounter() {
+      const length = message.value.length;
+      const limit = message.maxLength;
+      const full = length >= limit;
+      counter.hidden = length <= 125;
+      counter.classList.toggle("is-near", length >= 280 && !full);
+      counter.classList.toggle("is-full", full);
+      count.textContent = counter.hidden ? "" : `${length} / ${limit}`;
+      const warning = full ? "Досягнуто ліміту символів" : "";
+      if (notice.textContent !== warning) notice.textContent = warning;
+    }
+    message.addEventListener("input", updateMessageCounter);
+    form.addEventListener("reset", () => queueMicrotask(updateMessageCounter));
+    window.addEventListener("pageshow", updateMessageCounter);
+    updateMessageCounter();
+  }
+
   const open = window.createContactDialog({
     siteKey, apiOrigin, live, instagram,
     onSent() {

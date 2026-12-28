@@ -154,8 +154,12 @@
             </label>
 
             <label class="field" for="message">
-              <span>Запитання про запис або бажаний час</span>
-              <textarea id="message" name="message" rows="5" maxlength="300" placeholder="Напишіть запитання або вкажіть зручний час для дзвінка" aria-describedby="messageError"></textarea>
+              <span id="messageLabel">Запитання про запис або бажаний час</span>
+              <textarea id="message" name="message" rows="5" maxlength="300" placeholder="Коротко опишіть запитання або напишіть, коли вам зручно прийти" aria-labelledby="messageLabel" aria-describedby="messageError messageCounter"></textarea>
+              <small class="message-counter" id="messageCounter" hidden>
+                <span id="messageLimit" role="status"></span>
+                <span id="messageCount"></span>
+              </small>
               <small class="field-error" id="messageError">Введіть до 300 символів звичайного тексту без знаків &lt; і &gt;.</small>
             </label>
 
