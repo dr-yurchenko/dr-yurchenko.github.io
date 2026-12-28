@@ -237,3 +237,41 @@
     });
   });
 })();
+
+// Ефект дотику не затримує клік і не перехоплює прокручування.
+(() => {
+  "use strict";
+  if (!window.PointerEvent) return;
+  const options = { capture: true, passive: true };
+  const minPress = 160;
+  let pressed = null;
+  let timer;
+
+  function clearPress() {
+    clearTimeout(timer);
+    pressed?.button.classList.remove("glass-pressed");
+    pressed = null;
+  }
+
+  window.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || (event.pointerType !== "touch" && event.pointerType !== "pen")) return;
+    clearPress();
+    const button = event.target.closest?.(".btn, .map-link");
+    if (!button || button.matches(":disabled, [aria-disabled=true]")) return;
+    pressed = { button, id: event.pointerId, start: performance.now() };
+    button.classList.add("glass-pressed");
+  }, options);
+
+  window.addEventListener("pointerup", event => {
+    if (pressed?.id !== event.pointerId) return;
+    const remaining = minPress - (performance.now() - pressed.start);
+    if (remaining > 0) timer = setTimeout(clearPress, remaining);
+    else clearPress();
+  }, options);
+
+  window.addEventListener("pointercancel", event => {
+    if (pressed?.id === event.pointerId) clearPress();
+  }, options);
+  window.addEventListener("blur", clearPress);
+  window.addEventListener("pagehide", clearPress);
+})();

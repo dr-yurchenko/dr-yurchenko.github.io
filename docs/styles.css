@@ -312,3 +312,150 @@ h3 { margin:0 0 10px; font-size:20px; }
   html { scroll-behavior:auto; }
   *, *::before, *::after { transition:none !important; }
 }
+
+/* Скляне оздоблення кнопок. Розміри й заокруглення задає основний стиль. */
+@property --glass-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: -75deg;
+}
+
+.btn, .map-link {
+  --glass-fill: rgba(210, 231, 227, .32);
+  --glass-shine: rgba(255, 255, 255, .58);
+  --glass-rim: rgba(255, 255, 255, .95);
+  --glass-shade: rgba(13, 68, 63, .48);
+  --glass-cast: rgba(7, 55, 51, .23);
+  --glass-bottom: rgba(255, 255, 255, .78);
+  --glass-inset: 0px;
+  --glass-ease: cubic-bezier(.25, 1, .5, 1);
+  --glass-inner:
+    inset 0 2px 3px rgba(0, 39, 36, .10),
+    inset 0 -2px 2px var(--glass-bottom),
+    inset 0 0 2px 3px rgba(255, 255, 255, .12);
+
+  position: relative;
+  isolation: isolate;
+  border-color: transparent;
+  background:
+    linear-gradient(-75deg, transparent, rgba(255, 255, 255, .07) 52%, transparent),
+    linear-gradient(180deg, rgba(255, 255, 255, .08), transparent 50%, rgba(2, 42, 39, .045)),
+    var(--glass-fill);
+  box-shadow: var(--glass-inner), inset 0 0 0 transparent, 0 4px 4px -3px var(--glass-cast), 0 10px 16px -9px var(--glass-cast);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  transition: box-shadow .35s var(--glass-ease), opacity .2s ease;
+}
+
+.btn--primary, .btn--light {
+  --glass-fill: rgba(0, 91, 84, .97);
+  --glass-shine: rgba(255, 255, 255, .115);
+  --glass-bottom: rgba(177, 255, 243, .39);
+  --glass-rim: rgba(219, 255, 250, .82);
+  --glass-shade: rgba(0, 46, 41, .74);
+  --glass-cast: rgba(0, 83, 75, .39);
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 40, 38, .28);
+}
+.btn--ghost, .btn--secondary {
+  --glass-inset: -1px; /* наявна рамка завширшки 1px */
+  text-shadow: 0 1px 1px rgba(255, 255, 255, .6);
+}
+.map-link {
+  --glass-fill: rgba(165, 225, 211, .36);
+  --glass-shine: rgba(255, 255, 255, .46);
+  color: #075c54;
+}
+
+@media (prefers-color-scheme: dark) {
+  .btn, .map-link {
+    --glass-fill: rgba(146, 195, 186, .085);
+    --glass-shine: rgba(255, 255, 255, .135);
+    --glass-bottom: rgba(220, 255, 251, .21);
+    --glass-rim: rgba(219, 255, 251, .54);
+    --glass-shade: rgba(0, 16, 15, .87);
+    --glass-cast: rgba(0, 0, 0, .58);
+    text-shadow: 0 1px 2px rgba(0, 15, 13, .26);
+  }
+  .btn--primary, .btn--light {
+    --glass-fill: rgba(66, 192, 178, .93);
+    --glass-shine: rgba(255, 255, 255, .26);
+    --glass-bottom: rgba(213, 255, 249, .58);
+    --glass-rim: rgba(233, 255, 252, .93);
+    --glass-shade: rgba(1, 72, 67, .82);
+    --glass-cast: rgba(0, 12, 11, .66);
+    color: #041b18;
+    text-shadow: 0 1px 1px rgba(232, 255, 252, .24);
+  }
+  .map-link {
+    --glass-fill: rgba(35, 161, 145, .17);
+    --glass-shine: rgba(255, 255, 255, .09);
+    color: #a4f9e9;
+  }
+}
+
+.btn::before, .map-link::before, .btn::after, .map-link::after {
+  position: absolute;
+  inset: var(--glass-inset);
+  border-radius: inherit;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+/* Блік проходить під написом. */
+.btn::before, .map-link::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(-45deg, transparent 15%, var(--glass-shine) 43% 50%, transparent 53%)
+              17% 50% / 200% 200% no-repeat;
+  transition: background-position .5s var(--glass-ease);
+}
+
+/* У браузерах без масок об'єм зберігають внутрішні тіні. */
+@supports (mask-composite: exclude) or (-webkit-mask-composite: xor) {
+  .btn::after, .map-link::after {
+    content: "";
+    padding: 1px;
+    background:
+      conic-gradient(from var(--glass-angle, -75deg), var(--glass-shade), transparent 6% 40%,
+        var(--glass-shade) 50%, transparent 60% 94%, var(--glass-shade)),
+      linear-gradient(180deg, var(--glass-rim), transparent 52%, var(--glass-rim));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    transition: --glass-angle .48s var(--glass-ease);
+  }
+}
+
+.btn:hover { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(:disabled):hover, .map-link:hover {
+    box-shadow: var(--glass-inner), inset 0 0 0 transparent, 0 3px 3px -2px var(--glass-cast), 0 6px 12px -7px var(--glass-cast);
+  }
+  .btn:not(:disabled):hover::before, .map-link:hover::before { background-position: 61% 50%; }
+  .btn:not(:disabled):hover::after, .map-link:hover::after { --glass-angle: -125deg; }
+}
+.btn:not(:disabled):active, .map-link:active,
+.btn:not(:disabled).glass-pressed, .map-link.glass-pressed {
+  box-shadow: var(--glass-inner), inset 0 4px 6px rgba(3, 38, 34, .22), 0 2px 2px -1px var(--glass-cast), 0 0 0 transparent;
+  transition-duration: .08s;
+}
+.btn:not(:disabled):active::before, .map-link:active::before,
+.btn:not(:disabled).glass-pressed::before, .map-link.glass-pressed::before {
+  background-position: 86% 28%;
+  transition-duration: .12s;
+}
+.btn:not(:disabled):active::after, .map-link:active::after { --glass-angle: -75deg; }
+/* Палець або стилус одразу запускає і рух відблиску, і зміну освітлення краю. */
+.btn:not(:disabled).glass-pressed::after, .map-link.glass-pressed::after {
+  --glass-angle: -125deg;
+  transition-duration: .15s;
+}
+.btn:focus-visible, .map-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .btn::before, .map-link::before, .btn::after, .map-link::after { content: none; }
+}
+@media (forced-colors: active) {
+  .btn, .map-link { outline: 1px solid ButtonText; text-shadow: none; }
+}
