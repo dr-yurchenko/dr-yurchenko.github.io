@@ -10,6 +10,8 @@
   <meta name="referrer" content="strict-origin" />
   <meta name="format-detection" content="telephone=no" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://www.google.com; connect-src 'self' https://*.workers.dev https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dr-yurchenko.github.io/" />
   <meta property="og:locale" content="uk_UA" />
   <meta property="og:title" content="Лікар акушер-гінеколог у Львові" />
   <meta property="og:description" content="Консультації під час вагітності, адреса Пологового будинку Медінституту та зв’язок із лікарем." />
@@ -33,19 +35,19 @@
       <div class="brand-row">
         <a class="hospital-badge" href="#location" aria-label="Перейти до адреси лікарні">
           <span class="hospital-logo-wrap">
-            <img class="hospital-logo" id="logo" data-src="img/logo.png" hidden alt="Логотип Пологового будинку Медінституту" />
+            <span class="hospital-logo" id="logo" role="img" aria-label="Логотип Пологового будинку Медінституту" hidden></span>
             <span class="logo-fallback" hidden>ЛОГО</span>
           </span>
           <span>Пологовий будинок Медінституту</span>
         </a>
-        <a class="header-action" href="#appointment">Зв’язатися</a>
+        <a class="header-action" href="#appointment">Записатися</a>
       </div>
 
       <div class="hero-grid">
         <div class="doctor-photo-wrap">
-          <img class="doctor-photo doctor-photo__image" id="photo" src="img/doctor.jpg" loading="eager" fetchpriority="high" hidden alt="Фото лікаря" />
+          <img class="doctor-photo doctor-photo__image" id="photo" loading="eager" fetchpriority="high" hidden alt="Фото лікаря" />
           <div class="doctor-photo placeholder-photo is-loading" aria-hidden="true">
-            <span hidden>Фото лікаря<br><small>img/doctor.jpg</small></span>
+            <span hidden>Фото лікаря</span>
           </div>
         </div>
 
@@ -54,7 +56,7 @@
           <h1 id="title">Прізвище<br>Ім’я По батькові</h1>
           <p class="hero-subtitle">Консультую вагітних і відповідаю на запитання щодо жіночого здоров’я.</p>
           <div class="hero-actions">
-            <a class="btn btn--primary" href="#appointment">Запитати про консультацію</a>
+            <a class="btn btn--primary" href="#appointment">Записатися на консультацію</a>
             <button class="btn btn--ghost" type="button" data-call-button aria-haspopup="dialog" hidden>Подзвонити</button>
           </div>
         </div>
@@ -117,7 +119,7 @@
       <div class="container narrow">
         <div class="appointment-grid">
           <div>
-            <div class="section-label section-label--light">Зворотний зв’язок</div>
+            <div class="section-label section-label--light">Запис / запитання</div>
             <h2>Напишіть мені</h2>
             <p class="appointment-intro">Залиште ім’я та номер телефону. За бажанням вкажіть зручний час для консультації. Я або адміністратор зв’яжемося з вами для уточнення деталей.</p>
           </div>

@@ -24,23 +24,35 @@ window.doctorProfile = function (config) {
   if (!photo || !photo.classList.contains("doctor-photo")) return;
   const config = window.DOCTOR_SITE || {};
   const local = location.protocol === "file:" || ["localhost","127.0.0.1","[::1]"].includes(location.hostname);
-  function showImage(image, enabled) {
-    const placeholder = image.nextElementSibling;
+  // У вихідному HTML немає зображень для автоматичного вибору мініатюри.
+  // Браузер уже завантажує портрет через preload у <head>.
+  function showImage(target, enabled, src) {
+    const placeholder = target.nextElementSibling;
+    const isLogo = target.id === "logo";
+    const image = isLogo ? new Image() : target;
     function finish(ok) {
       image.onload = image.onerror = null;
       placeholder.classList.remove("is-loading");
-      image.hidden = !ok;
+      if (ok && isLogo) {
+        // Емблема залишається в шапці, але не є окремим <img> у документі.
+        target.style.backgroundImage = 'url("' + src + '")';
+        target.style.backgroundPosition = "center";
+        target.style.backgroundRepeat = "no-repeat";
+        target.style.backgroundSize = "contain";
+        target.style.backgroundOrigin = "content-box";
+      }
+      target.hidden = !ok;
       placeholder.hidden = ok;
       if (!ok && local) (placeholder.querySelector("span") || placeholder).hidden = false;
-      if (!ok && !local) image.parentElement.hidden = true;
+      if (!ok && !local) target.parentElement.hidden = true;
     }
     if (!enabled) return finish(false);
     image.onload = () => finish(true);
     image.onerror = () => finish(false);
-    if (image.dataset.src) image.src = image.dataset.src;
+    image.src = src;
     if (image.complete) finish(image.naturalWidth > 0);
   }
   if (config.doctorName) photo.alt = config.doctorName;
-  showImage(photo, config.usePhoto);
-  showImage(document.getElementById("logo"), config.useLogo);
+  showImage(photo, config.usePhoto, "img/doctor.jpg");
+  showImage(document.getElementById("logo"), config.useLogo, "img/logo.png");
 })();
