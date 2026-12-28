@@ -29,6 +29,19 @@
 #dialogTitle { outline:none }
 #challenge { display:grid; justify-content:center }
 .modal__actions .btn { padding-block:10px; min-width:0; overflow-wrap:anywhere }
+/* Попередження лише перед показом особистого номера поза годинами дзвінків. */
+#dialogAction.btn--after-hours {
+  --glass-fill:#ac1629;
+  --glass-shine:rgba(255,255,255,.1);
+  --glass-bottom:rgba(255,198,196,.42);
+  --glass-rim:rgba(255,230,225,.88);
+  --glass-shade:rgba(89,0,16,.76);
+  --glass-cast:rgba(124,13,31,.36);
+  background-color:var(--glass-fill);
+  color:#fff;
+  text-shadow:0 1px 2px rgba(62,0,8,.28);
+  text-wrap:balance;
+}
 .dialog-extra { display:block; margin:8px auto 0; border:0; background:transparent; color:var(--accent); text-decoration:underline; padding:10px 4px; cursor:pointer }
 #feedback:not(:empty) { display:block; margin-top:8px; user-select:text }
 @media (max-width:520px) {

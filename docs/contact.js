@@ -31,7 +31,7 @@
       && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f<>\u202a-\u202e\u2066-\u2069]/.test(value);
   }
 
-  // Для WebView зі старими таблицями часових зон є попередня назва Києва.
+  // Години для дзвінків за Києвом. Старі WebView можуть знати лише назву Europe/Kiev.
   function withinHours(now = new Date()) {
     for (const timeZone of ["Europe/Kyiv", "Europe/Kiev"]) {
       try {
@@ -40,7 +40,7 @@
         }).formatToParts(now);
         const hour = Number(parts.find(p => p.type === "hour").value);
         const weekday = parts.find(p => p.type === "weekday").value;
-        return ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(weekday) && hour >= 8 && hour < 17;
+        return ["Mon", "Tue", "Wed", "Thu", "Fri"].includes(weekday) && hour >= 9 && hour < 17;
       } catch { /* Якщо часовий пояс невідомий, попередимо перед дзвінком. */ }
     }
     return false;

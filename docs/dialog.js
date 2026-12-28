@@ -54,6 +54,7 @@
       controller = null;
       clearWidget();
       primary.onclick = null;
+      primary.classList.remove("btn--after-hours");
       primary.hidden = $("cancelDialog").hidden = true;
       $("revealed").hidden = true;
       link.removeAttribute("href");
@@ -108,7 +109,11 @@
       $("dialogIcon").textContent = {phone:"☎", time:"☎", check:"✓", calendar:"✓", shield:"…", error:"!"}[icon];
       dialog.classList.toggle("modal__card--status", !["phone","time"].includes(icon));
       title.textContent = heading;
-      $("dialogText").textContent = text;
+      const description = $("dialogText");
+      description.textContent = text;
+      description.hidden = !text;
+      if (text) dialog.setAttribute("aria-describedby", "dialogText");
+      else dialog.removeAttribute("aria-describedby");
       if (label) {
         primary.textContent = label;
         primary.onclick = onClick;
@@ -198,8 +203,11 @@
     }
 
     async function verify(action, data) {
-      show("shield", "Перевірка перед " + (action === "phone" ? "дзвінком" : "надсиланням"),
-        "Зачекайте або пройдіть перевірку Cloudflare.");
+      if (action === "phone") {
+        show("shield", "Отримуємо номер…", "Зачекайте кілька секунд.");
+      } else {
+        show("shield", "Перевірка перед надсиланням", "Зачекайте або пройдіть перевірку Cloudflare.");
+      }
       const id = run;
       const fail = () => {
         if (id === run) failure(action, data, "widget");
@@ -241,13 +249,17 @@
         dialog.onkeydown = event => { if (event.key === "Escape") close(); };
       }
       if (action === "phone") {
-        show("phone", "Телефон лікаря",
-          "Щоб побачити особистий номер лікаря, пройдіть коротку перевірку.",
-          "Показати номер",
+        const afterHours = !ContactRules.withinHours();
+        show(afterHours ? "time" : "phone", afterHours ? "Неробочий час" : "Телефон лікаря",
+          afterHours
+            ? "Ви намагаєтесь зателефонувати на персональний номер лікаря в неробочий час. Будь ласка, телефонуйте лише якщо це справді необхідно."
+            : "",
+          afterHours ? "Я розумію — показати номер" : "Показати номер",
           () => {
             if (live) verify(action, data);
             else show("phone", "Телефон лікаря", "У попередньому перегляді номер не підключено.", "Добре", close);
           });
+        if (afterHours) primary.classList.add("btn--after-hours");
         $("cancelDialog").hidden = false;
         return;
       }
